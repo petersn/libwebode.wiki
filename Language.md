@@ -28,7 +28,7 @@ With the above types in mind, here are all of the built-in functions and terms:
 * `e: float`
   Euler's constant.
 * `pi: float`
-  One half of tau.
+  One half of τ.
 * `globalTime: dyn`
   The time elapsed so far in the simulation. Useful for setting as the x-axis on plots.
 * `globalStepSize: dyn`
@@ -38,6 +38,7 @@ With the above types in mind, here are all of the built-in functions and terms:
 
 ### Widgets
 * `Slider([name: str,] low: float, high: float, $default: float, $log: bool, $format: str) -> const`
+
   Produces a slider widget that returns an adjustable parameter between `low` and `high`.
   Optionally, `Slider` may be called with three positional arguments (like `Slider("damping", 0, 3)`) to set the name of the parameter.
   If a parameter of the given name already exists, the slider will automatically chose a new non-conflicting name.
@@ -52,10 +53,12 @@ With the above types in mind, here are all of the built-in functions and terms:
 
   (Warning: I might change the name parameter to work like `Slider(0, 3, $name="damping")` instead of being positional)
 * `Checkbox([name: str]) -> bool`
+
   Produces a checkbox widget that returns a compile-time bool.
   Because this bool is compile time it may be used to direct arbitrary compile-time actions, like choosing how to compile the ODEs.
   However, the flip side of this is that adjusting the checkbox in the GUI triggers a recompile.
 * `Selector([name: str,] function1: Function, function2: Function, ...) -> Function`
+
   Produces a radio-button style selector widget that allows the user to select which of several functions to use.
   This function is returned at compile-time, and thus this widget also triggers a recompile every time it is adjusted.
 
