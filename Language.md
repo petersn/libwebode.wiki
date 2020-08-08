@@ -82,6 +82,7 @@ for $i in 0 .. len(array) {
   x[$i]'' <- -freq * x[$i];
 }
 ```
+(Equivalently, `$freq := Uniform(1, 10);` outside the loop would also result in one frequency being used for all ten variables.)
 
 * `Uniform(low: float, high: float) -> const`
   Samples a value uniformly at random between `low` and `high`.
