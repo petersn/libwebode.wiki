@@ -171,7 +171,7 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 * `len(arr: [var]) -> int`
   Gives the length of an array.
 * `addDeriv(v: var) -> var`
-  Takes a variable and applies one more derivative. This isn't super useful, because you can just use the ' operator.
+  Takes a variable and applies one more derivative. This isn't super useful, because you can just use the `'` operator.
 * `subDeriv(v: var) -> var`
   Takes a variable and strips off one derivative. If the variable already had no derivatives then this causes an exception.
 
