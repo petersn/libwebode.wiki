@@ -149,7 +149,6 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 * `max(x, y, z...)` (takes in one or more arguments)
 
 ### Special functions
-
 * `print(...)`
   Prints out any values whatsoever into the response dialog.
   For example, try: `print("Hello, world!");` or `print("Variable value:", $some_var);`
@@ -158,6 +157,10 @@ For example, if you call `sin` on a compile-time value then the constant is fold
   For state variables this gives their name, which can be useful for automatically making plot titles.
 * `len(arr: [var]) -> int`
   Gives the length of an array.
+* `addDeriv(v: var) -> var`
+  Takes a variable and applies one more derivative. This isn't super useful, because you can just use the ' operator.
+* `subDeriv(v: var) -> var`
+  Takes a variable and strips off one derivative. If the variable already had no derivatives then this causes an exception.
 
 ### Global simulator options
 
