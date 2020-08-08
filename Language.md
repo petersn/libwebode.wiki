@@ -88,18 +88,23 @@ for $i in 0 .. len(array) {
 (Equivalently, `$freq := Uniform(1, 10);` outside the loop would also result in one frequency being used for all ten variables.)
 
 * `Uniform(low: float, high: float) -> const`
+
   Samples a value uniformly at random between `low` and `high`.
 * `Gaussian() -> const`
+
   Samples a value from a normal distribution with zero mean and unit variance.
 * `Gamma(alpha: float, beta: float) -> const`
+
   Samples from the [gamma distribution](https://en.wikipedia.org/wiki/Gamma_distribution) with PDF: x^(ɑ-1) exp(-βx) β^ɑ / Γ(ɑ)
 
   Requires ɑ > 0 and β > 0.
 * `Beta(alpha: float, beta: float) -> const`
+
   Samples from the [beta distribution](https://en.wikipedia.org/wiki/Gamma_distribution) with PDF: x^(ɑ-1) (1 - x)^(β-1) / B(ɑ, β)
 
   Requires ɑ > 0 and β > 0.
 * `Frechet(alpha: float) -> const`
+
   Samples from the [Fréchet distribution](https://en.wikipedia.org/wiki/Fr%C3%A9chet_distribution) with PDF: exp(-x^(-ɑ))
 
   Requires ɑ > 0.
@@ -110,10 +115,13 @@ These random processes are realized randomly at the beginning of each simulation
 This lookup table consists of a timeseries for the process, where the time between lookup table samples is controlled by the global option `processscale`, which defaults to 0.01.
 
 * `PoissonProcess(rate: float) -> dyn`
+
   Produces a random process that randomly increments by one unit from time to time, with the gaps between the jumps being exponentially distributed.
 * `WienerProcess() -> dyn`
+
   Produces a Wiener process that accumulates one unit of variance in one unit of time.
 * `WienerDerivative() -> dyn`
+
   Produces a process whose integral should look like a `WienerProcess()`.
 
   Note that a `WienerDerivative()` is an approximation to white noise, and thus jumps around spectacularly every `processscale` units of time.
@@ -121,6 +129,7 @@ This lookup table consists of a timeseries for the process, where the time betwe
   As a consequence, using a `WienerDerivative()` at all in a way that the integrator can see will cause adaptive integrators (like the default of Cash-Karp) to go a bit nuts, and it will often just get stuck at its minimum step size.
   If you are going to use this process you are encouraged to either manually set the global options `minstep` and `maxstep` relatively tightly around `stepsize`, or just use a non-adaptive integrator.
 * `WienerDerivativeUnstable() -> dyn`
+
   **This function is not a proper process, and should be avoided.**
 
   This function cheats, and simply returns a normally distributed value divided by the square root of the adaptive step size.
