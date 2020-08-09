@@ -196,11 +196,11 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 
   Only used by `cash-karp`; sets the error tolerance Cash-Karp uses for choosing adaptive steps.
   Lower values result in more steps. (default: 1e-6)
-* `plotperiod`
+* `maxplotpoints`
 
   With very finely sampled steps there can be some plotting overhead.
-  This parameter causes the system to only grab a snapshot of the state for rendering plots once every this many units of time.
-  To completely disable this feature, set this value to 0. (default: 0.02)
+  This parameter causes the system to only grab a snapshot of the state for rendering plots once every `simtime / maxplotpoints` units of time.
+  This parameter also sets the pitch with which `mcenvelope` resamples functions for producing an envelope. (default: 1000)
 * `simtime`
 
   Total duration of the simulation. (default: 10)
@@ -265,7 +265,7 @@ Valid options in the `options` block:
 * `maxsteps` (default: 100)
 * `patience` (default: 10)
 * `patiencefactor` (default: 0.0)
-* `plotperiod` (default: 0.2)
+* `redrawperiod` (default: 0.2)
 * `objectiveaggregation`
 
   Must be `mean`, `min`, or `max`. Only has an effect if `mcsamples` > 1.
