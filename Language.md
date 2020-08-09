@@ -12,7 +12,7 @@ There is the following main hierarchy of base types:
 2. Constant type: `const` (implicitly always a float)
 3. Dynamic type: `dyn` (always a float)
 
-Any value of any type somewhere in this hierarchy may always be used at any later level, wit the exception of `str`s and `Function`s not being allowed to be used as floats, of course.
+Any value of any type somewhere in this hierarchy may always be used at any later level, with the exception of `str`s and `Function`s not being allowed to be used as floats, of course.
 For example, a compile-time float can of course also be used as a `const` or `dyn` value, and likewise a `const` can be used as a `dyn`.
 
 There are two additional types that break this strict hierachy:
@@ -178,31 +178,50 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 ### Global simulator options
 
 * `integrator`
+
   One of `euler`, `rk4`, or `cash-karp` (default: `cash-karp`)
 * `stepsize`
+
   For `euler` and `rk4` integrators, this sets the step size exactly, as those integrators are non-adaptive.
   For `cash-karp` this sets the initial guess step size, and sets the default bounds for `minstep` and `maxstep` (see below), but ultimately for `cash-karp` this setting isn't nearly as important as just adjusting `minstep`, `maxstep`, and `tolerance` directly. (default: 0.1)
 * `minstep`
+
   Only used by `cash-karp`; sets the minimum sized step that can be taken. (default: whatever you set `stepsize` to, divided by 100)
 * `maxstep`
+
   Only used by `cash-karp`; sets the maximum sized step that can be taken.
   Sometimes Cash-Karp will take steps that are too big and make your plots ugly.
   If this happens consider setting  (default: whatever you set `stepsize` to, times 100)
 * `tolerance`
+
   Only used by `cash-karp`; sets the error tolerance Cash-Karp uses for choosing adaptive steps.
   Lower values result in more steps. (default: 1e-6)
 * `plotperiod`
+
   With very finely sampled steps there can be some plotting overhead.
   This parameter causes the system to only grab a snapshot of the state for rendering plots once every this many units of time.
   To completely disable this feature, set this value to 0. (default: 0.02)
 * `simtime`
+
   Total duration of the simulation. (default: 10)
 * `mcsamples`
+
   Number of distinct samples used for computing objective averages in the optimizer. (default: 1)
+* `mctraces`
+
+  This option controls the maximum number of parallel traces that will be rendered when using `mcsamples`.
+  For example, with `mcsamples` = 10 and `mctraces` = 3 the simulator will always run 10 traces, but only 3 will be rendered.
+  (default: 100)
+* `mcenvelope`
+
+  Set to `true` to aggregate the samples' traces into a rendering of the envelope of min, 20th percentile, mean, 80th percentile, and max.
+  (default: `false`)
 * `processscale`
+
   Grid spacing of the lookup tables random processes are realized into.
   That is, the total size of one of these lookup tables will be `simtime` / `processscale`. (default: 0.01)
 * `randomseed`
+
   Set this option to a natural number <2^31 to fix all the randomness in the simulator.
   This setting properly interacts with `mcsamples`; it'll cause the sequence of MC samples to get distinct seeds, but the same distinct seeds each time. (default: none)
 
@@ -247,6 +266,11 @@ Valid options in the `options` block:
 * `patience` (default: 10)
 * `patiencefactor` (default: 0.0)
 * `plotperiod` (default: 0.2)
+* `objectiveaggregation`
+
+  Must be `mean`, `min`, or `max`. Only has an effect if `mcsamples` > 1.
+  Sets how the objective values across various trajectories are aggregated to form the overall objective.
+  (default: `mean`)
 
 If you are optimizing many parameters you are almost certainly going to want to increase the population size from the default of 20.
 If you want to disable the patience mechanism (which causes early stopping), set `patience` to 0; then the optimizer will always run to the full `maxsteps` number of steps.
