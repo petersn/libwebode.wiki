@@ -4,7 +4,7 @@
 
 Here we can see an ensemble of stochastically driven harmonic oscillator trajectories, with `mcenvelope` left on the default of `false`:
 
-![mcenvelope = false](https://i.imgur.com/kQROMzJ.png)
+![mcenvelope = false](https://i.imgur.com/rDcHnC4.png)
 
 Here we set `mcenvelope` to `true`, and see the min, 20th percentile, mean, 80th percentile, and max as an envelope. Observe that the underlying harmonic oscillator behavior appears again in the average over the ensemble.
 
