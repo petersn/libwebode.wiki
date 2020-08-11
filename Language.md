@@ -177,6 +177,9 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 
 ### Global simulator options
 
+* `backend`
+
+  One of `js`, `native-c`, or `native-numba` (default: `js`)
 * `integrator`
 
   One of `euler`, `rk4`, or `cash-karp` (default: `cash-karp`)
@@ -252,7 +255,7 @@ optim {
   tunable { $damping }
   objective log(energy);
   options {
-    plotperiod: 0.1,
+    redrawperiod: 0.1,
   }
 }
 ```
