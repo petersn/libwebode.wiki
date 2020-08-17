@@ -148,6 +148,7 @@ In particular, they always return a value that is as dynamic as their most dynam
 
 For example, if you call `sin` on a compile-time value then the constant is folded and the result is another compile-time value, but you may also call it on a `const` or `dyn` value and get back a `const` or `dyn` value.
 
+* `x % y` (floating point modulo)
 * `x ^ y` (exponentiation)
 * `sin(x)`
 * `cos(x)`
@@ -158,21 +159,35 @@ For example, if you call `sin` on a compile-time value then the constant is fold
 * `floor(x)`
 * `ceil(x)`
 * `round(x)`
-* `min(x, y, z...)` (takes in one or more arguments)
-* `max(x, y, z...)` (takes in one or more arguments)
+* `min(x, y, z...)` (takes in one or more arguments, but only the binary form is supported on the `native-c` backend)
+* `max(x, y, z...)` (same properties as min)
+* `select(cond, true_case, false_case)`
+
+  Returns the `true_case` value if the condition is true, and the `false_case` value otherwise.
+  For floating point values "true" means "nonzero".
+  All three of the arguments can be any of compile-time, const, or dyn.
+  If `cond` is compile-time then `select` constant-folds away at compile time, and thus the return type is the type of the corresponding branch.
+  Otherwise, the return type is the most dynamic type of all three arguments.
+
+  For example, `select(true, something_const, something_dyn)` will be `const`, while `select(something_const, something_const, something_dyn)` will be `dyn`.
 
 ### Special functions
 * `print(...)`
+
   Prints out any values whatsoever into the response dialog.
   For example, try: `print("Hello, world!");` or `print("Variable value:", $some_var);`
 * `str(x) -> str`
+
   Turns a value of any type into a string.
   For state variables this gives their name, which can be useful for automatically making plot titles.
 * `len(arr: [var]) -> int`
+
   Gives the length of an array.
 * `addDeriv(v: var) -> var`
+
   Takes a variable and applies one more derivative. This isn't super useful, because you can just use the `'` operator.
 * `subDeriv(v: var) -> var`
+
   Takes a variable and strips off one derivative. If the variable already had no derivatives then this causes an exception.
 
 ### Global simulator options
